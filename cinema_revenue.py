@@ -17,14 +17,21 @@ if __name__ == "__main__":
 
     script_name = sys.argv[0]
 
-    if len(sys.argv) > 3:
+    if len(sys.argv) > 4:
         cinema_name = sys.argv[1]
-        movie_name = sys.argv[2]
-        ticket_prices = list(map(int, sys.argv[3:]))
+        location = sys.argv[2]
+        movie_name = sys.argv[3]
+
+        try:
+            ticket_prices = list(map(int, sys.argv[4:]))
+        except ValueError:
+            print("Error: Ticket prices must be numeric values only.")
+            sys.exit(1)
 
         print("User provided cinema details:")
     else:
         cinema_name = "PVR Cinemas"
+        location = "Bangalore"
         movie_name = "Sample Movie"
         ticket_prices = [150, 200, 180, 220, 250]
 
@@ -38,6 +45,7 @@ if __name__ == "__main__":
     print("\n========== Cinema Ticket Revenue Details ==========")
     print("Script Name:", script_name)
     print("Cinema Name:", cinema_name)
+    print("Location:", location)
     print("Movie Name:", movie_name)
     print("Ticket Prices:", ticket_prices)
     print("Total Tickets Sold:", total_tickets)
