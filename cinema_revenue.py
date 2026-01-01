@@ -13,7 +13,17 @@ def profit_category(total_revenue):
     else:
         return "High Profit"
 
-if len(sys.argv) > 4:
+if __name__ == "__main__":
+
+    script_name = sys.argv[0]
+
+    # Expected arguments:
+    # 1: Cinema Name
+    # 2: Location
+    # 3: Movie Name
+    # 4+: Ticket Prices
+
+    if len(sys.argv) > 4:
         cinema_name = sys.argv[1]
         location = sys.argv[2]
         movie_name = sys.argv[3]
@@ -23,8 +33,8 @@ if len(sys.argv) > 4:
         except ValueError:
             print("Error: Ticket prices must be numeric values only.")
             sys.exit(1)
-    print("User provided cinema details:")
 
+            print("User provided cinema details:")
     else:
         cinema_name = "PVR Cinemas"
         location = "Bangalore"
@@ -50,3 +60,4 @@ if len(sys.argv) > 4:
     print("Lowest Ticket Price:", min(ticket_prices))
     print("Highest Ticket Price:", max(ticket_prices))
     print("Profit Category:", category)
+
